@@ -9,57 +9,57 @@ treats_dave <- aggregate(treats_dave, list(treats_dave$Sc, treats_dave$Hm, treat
 
 z <- matrix(rep(c(10000, 4000, 1000, 400, 100), 4), 5, 4)
 
-z1 <- z
-z1[, 3] <- c(9500, 3800, 950, 380, 95)
-z1[, 2] <- c(8000, 3200, 800, 320, 80)
-z1[, 1] <- c(6666, 2666, 666, 266, 66)
+z1 <- log10(z)
+z1[, 3] <- log10(z)[, 3] * 0.95
+z1[, 2] <- log10(z)[, 3] * 0.80
+z1[, 1] <- log10(z)[, 3] * 0.66
 
-z2 <- z
-z2[, 3] <- c(9000, 3600, 900, 360, 90)
-z2[, 2] <- c(6000, 2400, 600, 240, 60)
-z2[, 1] <- c(3333, 1333, 333, 133, 33)
+z2 <- log10(z)
+z2[, 3] <- log10(z)[, 3] * 0.9
+z2[, 2] <- log10(z)[, 3] * 0.6
+z2[, 1] <- log10(z)[, 3] * 0.33
 
 
 par(mfrow = c(1, 3))
 
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z, bty = "g", phi = 1, theta = 30,
-       col = "coral3", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, yant = "n")
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), log10(z), bty = "g", phi = 1, theta = 57,
+       col = "gold", border = "black", shade = 0.2, ltheta = 90, zlim = c(0, 4.2), expand = 0.7,
+       space = 0.6, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, yant = "n")
 
 hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z1, phi = 20,
-       col = "chocolate", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, add = TRUE)
+       col = "darkgreen", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.6, add = TRUE)
 
 hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z2, phi = 20,
        col = "#0078B0", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, add = TRUE)
+       space = 0.6, add = TRUE)
 
 
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z, bty = "g", phi = 1, theta = 30,
-       col = "#0078B0", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, yant = "n")
-
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z1, phi = 20,
-       col = "coral3", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, add = TRUE)
-
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z2, phi = 20,
-       col = "chocolate1", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, add = TRUE)
-
-
-
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z, bty = "g", phi = 1, theta = 30,
-       col = "#0078B0", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, yant = "n")
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), log10(z), bty = "g", phi = 1, theta = 57,
+       col = "#0078B0", border = "black", shade = 0.2, ltheta = 90, zlim = c(0, 4.2), expand = 0.7,
+       space = 0.6, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, yant = "n")
 
 hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z1, phi = 20,
-       col = "chocolate", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, add = TRUE)
+       col = "gold", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.6, add = TRUE)
 
 hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z2, phi = 20,
-       col = "coral1", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.3, add = TRUE)
+       col = "darkgreen", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.6, add = TRUE)
+
+
+
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), log10(z), bty = "g", phi = 1, theta = 57,
+       col = "#0078B0", border = "black", shade = 0.2, ltheta = 90, zlim = c(0, 4.2), expand = 0.7,
+       space = 0.6, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, yant = "n")
+
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z1, phi = 20,
+       col = "darkgreen", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.6, add = TRUE)
+
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 7, length.out = 4), z2, phi = 20,
+       col = "gold", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.6, add = TRUE)
 
 
 
