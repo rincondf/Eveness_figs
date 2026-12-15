@@ -1,5 +1,5 @@
 library(plot3D)
-
+library(readr)
 
 treats_dave <- read_csv("treats_dave.csv")
 
@@ -268,6 +268,73 @@ hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), (zBlu2), 
        space = 0.2, add = TRUE)
 
 
+##############
+
+
+zBluNA <- cbind(zBluN, zBluN[, 13], zBluN[, 13], zBluN[, 13]) 
+zBluNA[, c(11, 12, 13)] <- NA
+
+zBluNA <- cbind(zBluNA[, c(1, 2)], zBluNA[, 2], zBluNA[, c(3, 4, 5)], zBluNA[, 2], zBluNA[, 2], zBluNA[, c(7:16)])
+
+
+
+zChA <- cbind(zCh[, c(1:5)], zCh)
+
+
+
+
+zCORA <- matrix(NA, 5, 18)
+zCORA[, c(4, 9, 16)] <- zCOR[, 3]
+
+
+
+
+
+zCh1A <- matrix(NA, 5, 18)
+
+zCh1A[, 9] <- log10(zBluN)[,1] * 0.95
+zCh1A[, 10] <- log10(zBluN)[,1] * 0.95
+
+zCh1A[, 4] <- log10(zBluN)[,1] * 0.8
+zCh1A[, 5] <- log10(zBluN)[,1] * 0.8
+
+zCh1A[, 1] <- log10(zBluN)[,1] * 0.66
+
+
+
+
+
+zCOR1A <- matrix(NA, 5, 18)
+
+zCOR1A[, 11] <- log10(zBluN)[,1] * 0.95
+zCOR1A[, 6] <- log10(zBluN)[,1] * 0.8
+
+zCOR1A[, 1] <- log10(zBluN)[,1] * 0.33
+
+
+
+
+
+zCh2A <- matrix(NA, 5, 18)
+
+zCh2A[, 11] <- log10(zBluN)[,1] * 0.9
+zCh2A[, 6] <- log10(zBluN)[,1] * 0.6
+
+
+
+zCOR2A <- matrix(NA, 5, 18)
+
+zCOR2A[, 10] <- log10(zBluN)[,1] * 0.9
+zCOR2A[, 5] <- log10(zBluN)[,1] * 0.6
+
+
+
+
+
+zBlu2A <- matrix(NA, 5, 18)
+
+zBlu2A[, 9] <- log10(zBluN)[,1] * 0.9
+zBlu2A[, 4] <- log10(zBluN)[,1] * 0.6
 
 
 
@@ -279,49 +346,43 @@ hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), (zBlu2), 
 
 
 
+par(mar = c(5, 1, 3, 1))
 
-
-
-
-
-
-
-
-
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zBluN), bty = "g", phi = 5, theta = 65,
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), log10(zBluNA), bty = "g", phi = 5, theta = 69,
        border = "black", shade = 0.2, ltheta = 90, col = "#0078B0",
-       space = 0.2, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, ylim = c(0, 20), zlim = c(1, 4.2))
+       space = 0.4, ticktype = "detailed", facets = TRUE, opaque.top = TRUE, ylim = c(0, 25), zlim = c(0, 4.2), expand = 0.4)
 
 
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zCh), bty = "g", phi = 1, theta = 30,
-       border = "black", shade = 0.2, ltheta = 90, col = "chocolate",
-       space = 0.2, add = TRUE)
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), log10(zChA), bty = "g",
+       border = "black", shade = 0.2, ltheta = 90, col = "darkgreen",
+       space = 0.4, add = TRUE)
 
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zCOR), bty = "g", phi = 1, theta = 30,
-       border = "black", shade = 0.2, ltheta = 90, col = "coral3",
-       space = 0.2, add = TRUE)
-
-
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zCh1), phi = 20,
-       col = "chocolate", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.2, add = TRUE)
-
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zCOR1), phi = 20,
-       col = "coral3", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.2, add = TRUE)
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), log10(zCORA), bty = "g",
+       border = "black", shade = 0.2, ltheta = 90, col = "gold",
+       space = 0.4, add = TRUE)
 
 
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zCh2), phi = 20,
-       col = "chocolate", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.2, add = TRUE)
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), zCh1A, phi = 20,
+       col = "darkgreen", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.4, add = TRUE)
 
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zCOR2), phi = 20,
-       col = "coral3", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.2, add = TRUE)
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), zCOR1A, phi = 20,
+       col = "gold", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.4, add = TRUE)
 
-hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 20, length.out = 13), log10(zBlu2), phi = 20,
+
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), zCh2A, phi = 20,
+       col = "darkgreen", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.4, add = TRUE)
+
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), zCOR2A, phi = 20,
+       col = "gold", border = "black", shade = 0.2, ltheta = 90,
+       space = 0.4, add = TRUE)
+
+hist3D(x = seq(1, 8, length.out = 5), y = seq(1, 25, length.out = 18), zBlu2A, phi = 20,
        col = "#0078B0", border = "black", shade = 0.2, ltheta = 90,
-       space = 0.2, add = TRUE)
+       space = 0.4, add = TRUE)
+
 
 
 
